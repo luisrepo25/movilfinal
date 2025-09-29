@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "853489850233",
+    "project_id": "parcial-aee35",
+    "storage_bucket": "parcial-aee35.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:853489850233:android:98388e5bc804510a5641a8",
+        "android_client_info": {
+          "package_name": "com.example.appcondominio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeJn6bfowAQURnrz1te3nE2KkRCei7Lyw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

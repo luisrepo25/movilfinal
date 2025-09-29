@@ -1,0 +1,43 @@
+# Instrucciones para prueba directa y comparación de respuestas
+
+1. Realiza una petición POST al endpoint de login desde Postman o cURL:
+	 - URL: http://192.168.0.11:8000/api/auth/login/
+	 - Body (JSON):
+		 ```json
+		 {
+			 "email": "seguridad@facial.com",
+			 "password": "<tu_contraseña>"
+		 }
+		 ```
+	 - Headers: Content-Type: application/json
+
+2. Copia la respuesta JSON completa que recibes en Postman/cURL.
+
+3. Haz login desde la app móvil y revisa el log `[DEBUG] Body recibido (crudo): ...` para ver la respuesta que recibe el frontend.
+
+4. Compara ambas respuestas:
+	 - Si la respuesta de Postman/cURL incluye los campos `primary_role` y `roles` pero la app móvil no, el problema es de infraestructura (proxy, cache, balanceador).
+	 - Si ambas respuestas no incluyen los campos, el problema es del backend.
+	 - Si ambas respuestas incluyen los campos, revisa la lógica de decodificación y guardado en el frontend.
+
+5. Si el problema es de infraestructura, desactiva temporalmente el proxy/cache y prueba de nuevo.
+
+6. Si el problema es del backend, revisa el código y los logs justo antes del return.
+
+7. Si el problema es del frontend, revisa que el campo se extraiga y guarde correctamente desde `data['primary_role']`.
+
+Comparte los resultados de ambas pruebas para poder identificar y solucionar el error definitivamente.
+# Preguntas y requerimientos urgentes para el equipo backend (login Seguridad)
+
+1. ¿Están seguros de que el endpoint http://192.168.0.11:8000/api/auth/login/ que usa el frontend es el mismo que el backend actualizado?
+2. ¿Pueden mostrar el log exacto de la respuesta JSON enviada por el backend al hacer login con el usuario seguridad@facial.com?
+3. ¿Por qué la respuesta real no incluye los campos "primary_role" ni "roles" si el backend dice que sí los envía?
+4. ¿Hay algún error, filtro, o condición en el backend que impida enviar esos campos en ciertas circunstancias?
+5. ¿El backend tiene varios entornos (desarrollo, producción, pruebas)? ¿Cuál está activo y accesible desde el frontend?
+6. ¿Pueden probar el endpoint desde Postman/cURL y mostrar la respuesta completa recibida?
+7. ¿Pueden agregar un log explícito en el backend justo antes de enviar la respuesta para mostrar el JSON final?
+8. ¿Hay algún proxy, balanceador, o caché entre el frontend y backend que pueda modificar la respuesta?
+9. ¿Pueden garantizar que la respuesta enviada al frontend SIEMPRE incluye los campos "primary_role" y "roles"?
+10. ¿Pueden coordinar una prueba en tiempo real con el equipo frontend para validar la respuesta recibida?
+
+Sin estos campos en la respuesta real, la navegación y protección de vistas por rol en la app no funcionarán. Es urgente validar y corregir esto.
