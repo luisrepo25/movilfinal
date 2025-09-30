@@ -12,10 +12,38 @@
 .swiftpm/
 migrate_working_dir/
 
+
+# VSCode
+.vscode/
+
+# IntelliJ related
 # IntelliJ related
 *.iml
 *.ipr
 *.iws
+
+# Xcode
+*.xcuserstate
+*.xcworkspace
+*.xcsettings
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+DerivedData/
+xcuserdata/
+
+# Simulator/Emulator
+*.simstate
+*.simruntime
+*.simdevice
+
+# System
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Flutter/Dart/Pub related
 .idea/
 
 # The .vscode folder contains launch configuration and tasks you configure in
@@ -24,6 +52,11 @@ migrate_working_dir/
 #.vscode/
 
 # Flutter/Dart/Pub related
+
+# Android Studio
+.gradle/
+local.properties
+captures/
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
